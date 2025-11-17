@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Signup - Global AI Trends 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 25px rgba(0, 255, 200, 0.6);
+            width: 320px;
+            text-align: center;
+            z-index: 10;
+            animation: fadeIn 1.2s ease
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #00ffc6
+        }
+
+        form input {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border: none;
+            border-radius: 10px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 16px;
+            transition: .3s
+        }
+
+        form input:focus {
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 10px #00ffc6
+        }
+
+        form input::placeholder {
+            color: #d1d1d1
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #00ffc6;
+            color: black;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: .3s
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background: #00d4a2
+        }
+
+        p {
+            margin-top: 15px;
+            font-size: 14px
+        }
+
+        a {
+            color: #00ffc6;
+            font-weight: bold;
+            text-decoration: none
+        }
+
+        a:hover {
+            text-decoration: underline
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        #bg-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🌍 Sign Up</h1>
+        <form method="POST" action="/signup">
+            <input type="text" name="username" placeholder="👤 Username" required>
+            <input type="password" name="password" placeholder="🔒 Password" required>
+            <input type="password" name="confirm" placeholder="🔑 Confirm Password" required>
+            <button type="submit" class="btn">Create Account</button>
+        </form>
+        <p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+    </div>
+    <canvas id="bg-animation"></canvas>
+    <script>
+        const c = document.getElementById("bg-animation"), ctx = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight;
+        let particles = [];
+        class P { constructor(x, y, s, sx, sy) { this.x = x; this.y = y; this.s = s; this.sx = sx; this.sy = sy } u() { this.x += this.sx; this.y += this.sy; if (this.x < 0 || this.x > c.width) this.sx *= -1; if (this.y < 0 || this.y > c.height) this.sy *= -1 } d() { ctx.fillStyle = "#00ffc6"; ctx.beginPath(); ctx.arc(this.x, this.y, this.s, 0, Math.PI * 2); ctx.fill() } }
+        function init() { particles = []; for (let i = 0; i < 80; i++) { particles.push(new P(Math.random() * c.width, Math.random() * c.height, Math.random() * 2 + 1, (Math.random() - .5), (Math.random() - .5))); } }
+        function connect() { for (let a = 0; a < particles.length; a++) { for (let b = a; b < particles.length; b++) { let dx = particles[a].x - particles[b].x, dy = particles[a].y - particles[b].y, d = Math.sqrt(dx * dx + dy * dy); if (d < 120) { ctx.strokeStyle = "rgba(0,255,198,0.2)"; ctx.beginPath(); ctx.moveTo(particles[a].x, particles[a].y); ctx.lineTo(particles[b].x, particles[b].y); ctx.stroke() } } } }
+        function animate() { ctx.clearRect(0, 0, c.width, c.height); particles.forEach(p => { p.u(); p.d() }); connect(); requestAnimationFrame(animate) }
+        addEventListener("resize", () => { c.width = innerWidth; c.height = innerHeight; init() })
+        init(); animate();
+    </script>
+</body>
+
+</html>
